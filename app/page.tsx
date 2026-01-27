@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
@@ -6,15 +9,37 @@ import FeatureSection from '@/components/FeatureSection';
 import VideoHero from '@/components/VideoHero';
 import CollectionBanner from '@/components/CollectionBanner';
 import ScrollToTop from '@/components/ScrollToTop';
+import IntroSliders from '@/components/IntroSliders';
 
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    // Check if user has seen intro before
+    const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
+    if (hasSeenIntro) {
+      setShowIntro(false);
+    }
+  }, []);
+
+  const handleIntroComplete = () => {
+    sessionStorage.setItem('hasSeenIntro', 'true');
+    setShowIntro(false);
+  };
+
   return (
     <main className="min-h-screen">
-      <Header />
+      {showIntro && <IntroSliders onComplete={handleIntroComplete} />}
+      
+      {!showIntro && (
+        <>
+          <Header />
       
       <HeroSection />
       
-      <ProductShowcase />
+      <div id="shop">
+        <ProductShowcase />
+      </div>
       
       <VideoHero
         title="Official Timekeeper | MILANO CORTINA 2026"
@@ -87,8 +112,10 @@ export default function Home() {
         </div>
       </section>
       
-      <Footer />
-      <ScrollToTop />
+          <Footer />
+          <ScrollToTop />
+        </>
+      )}
     </main>
   );
 }
