@@ -56,16 +56,11 @@ export default function IntroSliders({ onComplete }: { onComplete: () => void })
   }, []);
 
   const handleSliderClick = () => {
-    // Open store - scroll to product section
+    // Navigate to store page
     onComplete();
     setTimeout(() => {
-      const shopSection = document.getElementById('shop') || document.querySelector('[id*="product"]');
-      if (shopSection) {
-        shopSection.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }, 100);
+      window.location.href = '/shop';
+    }, 300);
   };
 
   const handleSkip = () => {

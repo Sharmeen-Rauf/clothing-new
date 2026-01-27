@@ -53,8 +53,12 @@ export default function Header({ transparent = false, textWhite = false }: Heade
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        transparent ? 'bg-transparent' : isScrolled ? 'bg-white shadow-md' : 'bg-transparent'
-      } ${textWhite ? 'text-white' : ''}`}
+        transparent 
+          ? 'bg-transparent' 
+          : isScrolled 
+            ? 'bg-white shadow-md' 
+            : 'bg-transparent'
+      } ${textWhite ? 'text-white' : transparent && !isScrolled ? 'text-white' : 'text-black'}`}
     >
       <nav className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
